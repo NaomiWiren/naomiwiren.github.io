@@ -14,7 +14,7 @@
 
   script.insertAdjacentHTML('afterend', projects.slice(from, to).map(
     ([page, image, title, text]) => `
-    <a href="projects/${page}.html">
+    <a href="projects/${page}">
       <div class="project">
         <img src="assets/thumbnails/${image}" class="thumbnail" alt="">
         <div class="project-text"><h1>${title}</h1><p>${text}</p></div>
