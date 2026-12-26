@@ -453,7 +453,7 @@ section.project-detail div.game-link h1 {
   div.profile-info p { margin: 0; font-size: 1.4rem; }
 
   /* One column */
-  section#content { flex-direction: column; }
+  section#content > section { flex-direction: column; }
 
   /* Cards grow to fit their text */
   section.projects div.project { height: auto; margin: 3vw; }
