@@ -44,7 +44,7 @@ nav {
 	border-radius: 0.8vh;
 	
     font-size: 1.8vh;
-    font-family: 'Lexend', sans-serif;
+    font-family: 'League Spartan', sans-serif;
     font-weight: 300;
 	
 	text-align: center;
@@ -139,6 +139,9 @@ nav a.navigation-logo img {
 	max-height: 6.6vh;
 }
 
+.navigation-logo .hover, .navigation-logo:hover .default { display: none; }
+.navigation-logo:hover .hover { display: block; }
+
 /*Backdrop*/
 section > .backdrop {
 	transition: 0.2s ease-in-out;
@@ -193,7 +196,7 @@ div.profile-info {
 	width: 100%;
 	height: auto;
 	margin-left: 1vw;
-	font-family: 'Lexend', sans-serif;
+	font-family: 'League Spartan', sans-serif;
 }
 
 div.profile-info div {
@@ -201,27 +204,27 @@ div.profile-info div {
 }
 
 div.profile-info h1 {
-	margin: 0;
+	margin: -40px 0;
 	width: auto;
-	font-size: 5vw;
+	font-size: 10em;
     font-weight: 700;
 	color: #ECECEC;
 }
 
 div.profile-info p {
-	margin: 0;
+	margin: -40px 0;
 	width: auto;
-	font-size: 3vw;
-    font-weight: 300;
+	font-size: 5em;
+    font-weight: 200;
 	color: #ECECEC;
 }
 
 /*Content*/
-section#content {
+section#content > section {
 	height: auto;
 	display: flex;
 	
-	font-family: 'Lexend', sans-serif;
+	font-family: 'League Spartan', sans-serif;
 }
 
 section#about-me {
@@ -250,8 +253,21 @@ section#about-me p {
 
 section#about-me img.signature {
 	height: 5em;
-	margin-top: -1.5em;
+	margin-top: -3em;
 	margin-left: 5em;
+	rotate: -20deg;
+}
+
+section#about-me div.signature {
+	margin: -3em 0 0 3em;
+	width: fit-content;
+	rotate: -10deg;
+}
+
+section#about-me div.signature h1 {
+	font-family: 'Rock Salt';
+	font-size: 3em;
+	color: #C9A227;
 }
 
 section#about-me div.extra-evidence {
@@ -265,29 +281,29 @@ section#about-me div.extra-evidence a {
 	text-align: center;
 }
 
-section#projects {
+section.projects {
 	flex: 1 50%;
 	padding-bottom: 1vw;
 	background-color: #262626;
 }
 
-section#projects a {
+section.projects a {
 	display: block;
 	text-decoration: none;
 }
 
-section#projects div.project {
+section.projects div.project {
 	display: flex;
 	margin: 1vw;
 	height: 15vh;
 }
 
-section#projects div.project img.thumbnail{
+section.projects div.project img.thumbnail{
 	height: 100%;
 	border-radius: 1.5vh 0 0 1.5vh;
 }
 
-section#projects div.project div.project-text {
+section.projects div.project div.project-text {
 	background-color: #4C4C4C;
 	border-radius: 0 1.5vh 1.5vh 0;
 	width: 100%;
@@ -295,35 +311,34 @@ section#projects div.project div.project-text {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	align-items: left;
 }
 
-section#projects h1 {
+section.projects h1 {
 	margin: 0;
 	font-weight: 700;
 	color: #ECECEC;
 }
 
-section#projects p {
+section.projects p {
 	margin: 0;
 	font-weight: 300;
 	color: #ECECEC;
 }
 
-section#projects div.more-projects {
+section.projects div.more-projects {
 	display: inline-block;
 	border-radius: 1.5vh;
 	background-color: #4C4C4C;
 }
 
-section#projects div.more-projects h1 {
+section.projects div.more-projects h1 {
 	display: flex;
 	text-align: center;
 	padding: 1vw;
 	width: auto;
 }
 
-section#projects div.--center-more-projects {
+section.projects div.--center-more-projects {
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -337,10 +352,10 @@ section.project-detail {
 	margin: 2vh 20vw;
 	width: 60vw;
 	
-	font-family: 'Lexend', sans-serif;
+	font-family: 'League Spartan', sans-serif;
 }
 
-section.project-detail p, ul {
+section.project-detail p, section.project-detail ul {
 	margin: 0.5em 0;
 	font-weight: 300;
 	color: #ECECEC;
@@ -349,7 +364,6 @@ section.project-detail p, ul {
 section.project-detail p a {
 	font-weight: 400;
 	color: #ECECEC;
-	font-style: underline;
 }
 
 section.project-detail h1 {
@@ -416,182 +430,41 @@ section.project-detail div.game-link h1 {
 	width: auto;
 }
 
-/*Footer/Socials*/
-footer {
-	position: fixed;
-	bottom: 0;
-	text-align: center;
-	z-index: 10;
-}
+.mobile-only { display: none; }
 
-ul.socials {
-	width: 100%;	
-	display: inline-block;
-	padding: 0;
-	margin: 1vw;
-	z-index: 10;
-}
+@media (max-aspect-ratio: 10/9) {
+  .desktop-only { display: none; }
+  .mobile-only { display: inline; }
 
-.fab, .fas {
-	margin: 0 -0.75vw;
-	padding: 1vw;
-	font-size: 1.5vw;
-	text-align: center;
-	font-family: 'Hind Siliguri', sans-serif;
-	text-decoration: none;
-	clip-path: polygon(33.33% 0%, 100% 0%, 66.66% 100%, 0% 100%);
-	z-index: 10;
-}
+  /* Nav at the bottom, with room so it doesn't cover content */
+  nav { top: auto; bottom: 2vh; }
+  body { padding-bottom: 14vh; }
 
-.fa-at {
-	transition: 0.2s ease-in-out;
-	background: #ECECEC;
-	color: #1C1C1C;
-}
+  /* Header: stack portrait and title */
+  section > .backdrop, .pattern { height: auto; min-height: 200px; }
+  div.profile {
+    flex-direction: column; align-items: center;
+    width: auto; height: auto; left: 0; top: 0;
+    padding: 5vh 5vw;
+  }
+  div.profile img { width: 60%; max-width: 250px; height: auto; left: 0; top: 0; }
+  div.profile-info { justify-content: center; width: auto; margin: 0; text-align: center; }
+  div.profile-info h1 { margin: 0; font-size: clamp(2.5rem, 12vw, 4rem); }
+  div.profile-info p { margin: 0; font-size: 1.4rem; }
 
-.fa-twitter {
-	transition: 0.2s ease-in-out;
-	background: #ECECEC;
-	color: #55ACEE;
-}
+  /* One column */
+  section#content { flex-direction: column; }
 
-.fa-itch-io {
-	transition: 0.2s ease-in-out;
-	background: #ECECEC;
-	color: #FA5C5C;
-}
+  /* Cards grow to fit their text */
+  section.projects div.project { height: auto; margin: 3vw; }
+  section.projects div.project img.thumbnail { width: 30%; height: auto; object-fit: cover; }
+  section.projects div.project div.project-text { padding: 3vw; }
+  section.projects div.project h1 { font-size: 1.2rem; }
 
-.fa-discord {
-	transition: 0.2s ease-in-out;
-	background: #ECECEC;
-	color: #7289DA;
-}
-
-.fa-at:hover {
-	transition: 0.2s ease-in-out;
-	color: #ECECEC;
-	background: #1C1C1C;
-}
-
-.fa-twitter:hover {
-  	transition: 0.2s ease-in-out;
-	color: #ECECEC;
-	background: #55ACEE;
-}
-
-.fa-itch-io:hover {
-  	transition: 0.2s ease-in-out;
-	color: #ECECEC;
-	background: #FA5C5C;
-}
-
-.fa-discord:hover {
-	transition: 0.2s ease-in-out;
-	color: #ECECEC;
-	background: #7289DA;
-}
-
-@media screen and (max-aspect-ratio: 3/2), (max-width: 800px) {
-	section#about-me div.am-info {
-		left: 0%;
-		width: 100%;
-	}
-
-	section#about-me div.am-text {
-		left: 24%;
-	}
-}
-
-@media screen and (orientation: portrait), (max-width: 800px) {	
-	nav {
-		top: auto;
-		bottom: 2vh;
-	}
-	
-	/*Gallery*/
-	section.galleries {
-		width: 100%;
-		height: 118vw;
-		position: relative;
-	}
-	
-	.gac-text {
-		height: 26.3vw;
-		left: 27.5vw;
-	}
-	
-	.gac-title {
-		font-size:5vw;
-	}
-	
-	.gac-desc {
-		height: 20.4vw;
-		font-size:2vw;
-	}
-	
-	.gac-desc, .gac-title {
-		visibility: hidden;
-	}
-	
-	.gac-enable .gac-text .gac-desc, .gac-enable .gac-text .gac-title {
-		visibility: initial;
-	}
-	
-	.gac-band {
-		opacity: 1;
-		width: 2.5vw;
-		right: 0vw;
-	}
-	
-	.gallery-card {
-		height: 27.5vw;
-		clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-	}
-	
-	.gac-image {
-		position: absolute;
-		height: 26.3vw;
-		top: 0.6vw;
-		left: 0.6vw;
-	}
-	
-	/*About Me*/
-	section#about-me .am-info {
-		position: initial;
-	}
-	
-	section#about-me div.am-text {
-		left: 0%;
-		width: 100%;
-		
-		border-radius: 0vh;
-	}
-
-	section#about-me h1 {
-		font-size: 2.88vmax;
-	}
-
-	section#about-me .am-name {
-		font-size: 8vmax;
-	}
-	
-	section#about-me p {
-		font-size: 1.96vmax;
-	}
-	
-	section#about-me img {
-		object-position: 75% center;
-		object-fit: cover;
-	}
-	
-	.fadeIn {
-		-webkit-animation: initial;
-		animation: initial;
-		visibility: visible;
-	}
-	
-	/*Socials*/
-	.fab, .fas {
-		visibility: hidden;
-	}
+  /* Project pages */
+  section.project-detail { width: auto; margin: 2vh 5vw; }
+  section.project-detail div.project-gallery > * {
+    flex: 1 1 100% !important;
+    margin: 1vh 0;
+  }
 }
