@@ -4,7 +4,7 @@
     [
       'anythingworld', 
       'AnythingWorld.png', 
-      'Anything World - Unity Plugin', 
+      'Anything World Unity Plugin', 
       'Developed the tool for Unity users to interface with the capabilities of Anything World, ranging from streaming in assets from the web to ML-powered automatic rigging.'
     ],
     [
@@ -16,7 +16,7 @@
     [
       'fearingmirrors',
       'ELVTRGameWriting_Alt.png',
-      'ELVTR Game Writing - Fearing Mirrors',
+      '\'Fearing Mirrors\'',
       'A game story developed during the Game Writing course headed by Lorne Nudel. Developed script work, character biography, and lore item descriptions for a game about identity and dysmorphia.'
     ],
     [
@@ -44,11 +44,15 @@
   const briefinfo = mainproject !== undefined && mainproject !== 'false';
 
   script.insertAdjacentHTML('afterend', projects.slice(from, to).map(
-    ([page, image, title, text]) => `
+    ([page, image, title, text]) => {
+    
+    const angle = (Math.random() * 60 - 30).toFixed(1);
+
+    return `
     <a href="projects/${page}">
       <div class="project">
         <img src="assets/thumbnails/${image}" class="thumbnail" alt="">
-        ${briefinfo ? `<h1>${title}</h1>` : `<div class="project-text"><h1>${title}</h1><p>${text}</p></div>`}
+        ${briefinfo ? `<h1 style="--angle: ${angle}deg;">${title}</h1>` : `<div class="project-text"><h1>${title}</h1><p>${text}</p></div>`}
       </div>
-    </a>`).join(''));
+    </a>`}).join(''));
 }

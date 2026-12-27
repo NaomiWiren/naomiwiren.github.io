@@ -308,9 +308,15 @@ section.large-projects {
 }
 
 section.large-projects a {
+	position: relative;
 	flex: 0 0 auto;
 	scroll-snap-align: center;
 	text-decoration: none;
+	z-index: 1;
+}
+
+section.large-projects a:hover {
+	z-index: 10;
 }
 
 section.large-projects a:first-of-type {
@@ -326,7 +332,7 @@ section.large-projects div.project {
 	width: 100%;
 	height: 45vh;
 	border-radius: 1.5vh;
-	overflow: hidden;
+	background-color: #1C1C1C;
 }
 
 section.large-projects div.project img.thumbnail {
@@ -338,26 +344,32 @@ section.large-projects div.project img.thumbnail {
 
 section.large-projects div.project h1 {
 	position: absolute;
-	inset: 0;
+	top: 50%;
+	left: 50%;
 	margin: 0;
-	padding: 1.5vw;
-
-	display: flex;
-	justify-content: center;
-	align-items: center;
+	
+	width: 130%; 
 	text-align: center;
+	pointer-events: none;
 
-	background-color: rgba(28, 28, 28, 0.8);
-	color: #ECECEC;
+	font-family: 'Rock Salt';
+	color: #C9A227;
 	font-size: 2.8vw;
 	font-weight: 700;
+	line-height: 1.5;
 
 	opacity: 0;
-	transition: opacity 0.2s ease-in-out;
+	transform: translate(-50%, -50%) rotate(var(--angle, -12deg)) scale(0.9);
+	transition: opacity 0.075s ease-in-out, transform 0.075s ease-in-out;
+}
+
+section.large-projects a:hover div.project img.thumbnail {
+	opacity: 0.35;
 }
 
 section.large-projects a:hover div.project h1 {
 	opacity: 1;
+	transform: translate(-50%, -50%) rotate(var(--angle, -12deg)) scale(1);
 }
 
 section.projects div.project img.thumbnail{
@@ -381,6 +393,12 @@ section.projects div.project div.project-text {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
+
+	transition: background-color 0.075s ease-in-out;
+}
+
+section.projects a:hover div.project div.project-text {
+	background-color: #1C1C1C;
 }
 
 section.projects {
@@ -415,6 +433,12 @@ section.projects div.more-projects {
 	display: inline-block;
 	border-radius: 1.5vh;
 	background-color: #4C4C4C;
+
+	transition: background-color 0.075s ease-in-out;
+}
+
+section.projects a:hover div.more-projects {
+	background-color: #1C1C1C;
 }
 
 section.projects div.more-projects h1 {
