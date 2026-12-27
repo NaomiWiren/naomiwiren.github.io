@@ -1,7 +1,6 @@
 const root = new URL('.', document.currentScript.src).href;
 
-const savedTheme = localStorage.getItem('theme') || 
-	(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+const savedTheme = localStorage.getItem('theme') ? 'light' : 'dark');
 
 document.documentElement.setAttribute('data-theme', savedTheme);
 
