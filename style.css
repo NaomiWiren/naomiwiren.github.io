@@ -1,3 +1,93 @@
+:root {
+	--brand-dark-050: oklch(0.9702 0.0000 89.9);
+  	--brand-dark-100: oklch(0.9310 0.0000 89.9);
+  	--brand-dark-200: oklch(0.8699 0.0000 89.9);
+  	--brand-dark-300: oklch(0.7794 0.0000 89.9);
+  	--brand-dark-400: oklch(0.6600 0.0000 89.9);
+  	--brand-dark-500: oklch(0.5486 0.0000 89.9);
+  	--brand-dark-600: oklch(0.4712 0.0000 89.9);
+  	--brand-dark-700: oklch(0.4017 0.0000 89.9);
+  	--brand-dark-800: oklch(0.3290 0.0000 89.9);
+  	--brand-dark-900: oklch(0.2686 0.0000 89.9); /* <-- Colour Scheme Base (oklch(0.2972 0.0000 89.9))*/
+  	--brand-dark-950: oklch(0.2002 0.0000 89.9);
+	
+	--brand-light-050: oklch(0.9703 0.0070 88.6); /* <-- Colour Scheme Base (oklch(0.9563 0.0143 84.6))*/
+  	--brand-light-100: oklch(0.9297 0.0201 84.6);
+  	--brand-light-200: oklch(0.8711 0.0445 85.2);
+  	--brand-light-300: oklch(0.7787 0.0501 84.5);
+  	--brand-light-400: oklch(0.6606 0.0425 86.0);
+  	--brand-light-500: oklch(0.5491 0.0354 84.5);
+  	--brand-light-600: oklch(0.4710 0.0301 84.5);
+  	--brand-light-700: oklch(0.4003 0.0258 85.9);
+  	--brand-light-800: oklch(0.3303 0.0214 88.1);
+  	--brand-light-900: oklch(0.2703 0.0154 84.5);
+  	--brand-light-950: oklch(0.2003 0.0119 91.8);
+
+	--brand-primary-accent-050: oklch(0.9705 0.0261 90.1);
+  	--brand-primary-accent-100: oklch(0.9293 0.0718 88.9);
+  	--brand-primary-accent-200: oklch(0.8708 0.1544 89.9);
+  	--brand-primary-accent-300: oklch(0.7799 0.1477 90.0); /* <-- Colour Scheme Base (oklch(0.7280 0.1380 89.7))*/
+  	--brand-primary-accent-400: oklch(0.6604 0.1251 90.0);
+  	--brand-primary-accent-500: oklch(0.5496 0.1043 90.1);
+  	--brand-primary-accent-600: oklch(0.4699 0.0889 90.2);
+  	--brand-primary-accent-700: oklch(0.3998 0.0758 89.1);
+  	--brand-primary-accent-800: oklch(0.3289 0.0625 89.0);
+  	--brand-primary-accent-900: oklch(0.2691 0.0469 90.3);
+  	--brand-primary-accent-950: oklch(0.1996 0.0326 88.4);
+
+  	--brand-secondary-accent-050: oklch(0.970 0.010 217.7);
+  	--brand-secondary-accent-100: oklch(0.930 0.026 217.7);
+  	--brand-secondary-accent-200: oklch(0.870 0.057 217.7);
+  	--brand-secondary-accent-300: oklch(0.780 0.081 217.7);
+  	--brand-secondary-accent-400: oklch(0.660 0.069 217.7);
+  	--brand-secondary-accent-500: oklch(0.550 0.057 217.7); /* <-- Colour Scheme Base (oklch(0.5565 0.0580 217.7))*/
+  	--brand-secondary-accent-600: oklch(0.470 0.049 217.7);
+  	--brand-secondary-accent-700: oklch(0.400 0.042 217.7);
+  	--brand-secondary-accent-800: oklch(0.330 0.034 217.7);
+  	--brand-secondary-accent-900: oklch(0.270 0.026 217.7);
+  	--brand-secondary-accent-950: oklch(0.200 0.018 217.7);
+
+	--brand-tertiary-accent-050: oklch(0.970 0.011 29.2);
+  	--brand-tertiary-accent-100: oklch(0.930 0.031 29.2);
+  	--brand-tertiary-accent-200: oklch(0.870 0.070 29.2);
+  	--brand-tertiary-accent-300: oklch(0.780 0.129 29.2);
+  	--brand-tertiary-accent-400: oklch(0.660 0.227 29.2);
+  	--brand-tertiary-accent-500: oklch(0.550 0.226 29.2); /* <-- Colour Scheme Base (oklch(0.5151 0.2114 29.2))*/
+  	--brand-tertiary-accent-600: oklch(0.470 0.193 29.2);
+  	--brand-tertiary-accent-700: oklch(0.400 0.164 29.2);
+  	--brand-tertiary-accent-800: oklch(0.330 0.135 29.2);
+  	--brand-tertiary-accent-900: oklch(0.270 0.103 29.2);
+  	--brand-tertiary-accent-950: oklch(0.200 0.070 29.2);
+
+	--bg-page: var(--brand-dark-900);
+	--bg-surface: var(--brand-dark-950);
+	--bg-card: var(--brand-dark-800);
+	--text-main: var(--brand-light-050);
+	--text-muted: var(--brand-light-200);
+
+	--about-bg: var(--brand-light-100);
+	--about-text: var(--brand-dark-900);
+
+	--nav-bg: var(--brand-light-100);
+	--nav-text: var(--brand-dark-900);
+	--accent-gold: var(--brand-primary-accent-300);
+}
+
+html[data-theme="light"] {
+	--bg-page: var(--brand-dark-050);
+	--bg-surface: var(--brand-light-100);
+	--bg-card: var(--brand-light-200);
+	--text-main: var(--brand-dark-950);
+	--text-muted: var(--brand-dark-700);
+	
+	--about-bg: var(--brand-light-050);
+	--about-text: var(--brand-dark-900);
+
+	--nav-bg: var(--brand-dark-900);
+	--nav-text: var(--brand-light-100);
+	--accent-gold: var(--brand-primary-accent-300);
+}
+
 html, body {
   	scroll-behavior: smooth;
   	overflow-x: hidden;
@@ -5,10 +95,10 @@ html, body {
   
     margin: 0;
     width: 100%;
-	background-color: #262626;
+	background-color: var(--bg-page);
 
 	font-family: 'League Spartan', sans-serif;
-	color: #ECECEC;
+	color: var(--text-main);
 }
 
 /*Navigation*/
@@ -23,10 +113,7 @@ header {
 
 header img {
 	transition: 0.2s ease-in-out;
-	height: 90%;
 	position: relative;
-	top: 5%;
-	bottom: 5%;
 }
 
 nav {
@@ -37,100 +124,94 @@ nav {
 	left: 2vw;
 	
 	z-index: 10;
-	
-	width: auto;
-	height: auto;
 	display: flex;
+	align-items: stretch;
 
-	background-color: #ECECEC;
-    color: #1C1C1C;
 	border-radius: 0.8vh;
+	overflow: hidden;
 	
-    font-size: clamp(0.9rem, 1.2vw, 1.1rem); 
-    font-weight: 300;
-	
-	text-align: center;
-	margin-left: auto;
-	margin-right: auto;
+    font-size: clamp(1.2rem, 1.2vw, 8rem); 
+    font-weight: 400;
 }
 
 nav:hover {
-	background-color: #1C1C1C;
+    color: var(--nav-text);
 }
 
 nav div.navigation-hyperlinks {
-	transition: 0.2s ease-in-out;
+	transition: background-color 0.2s ease-in-out;
+	background-color: var(--nav-bg);
 	
-	background-color: #ECECEC;
-	border-radius: 0.8vh 0 0 0.8vh;
-
-	padding: 1vh 0;
-	display: inline-block;
-	width: auto;
-	height: auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	padding: 0;
 }
 
 nav div.navigation-hyperlinks a {
-	transition: 0.2s ease-in-out;
-	    
-	border-right: 0.25em solid #1C1C1C;
-	text-align: right;
-    color: #1C1C1C;
+	transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+
+	border-right: 0.25em solid var(--nav-text);
+	color: var(--nav-text);
     text-decoration: none;
-   	padding: 0 1vh;
-	
-	display: block;
-	
-	width: 5em;
+   	padding: 0 1.2vh;
+	width: 7em;
+	box-sizing: border-box;
 }
 
 nav:hover div.navigation-hyperlinks a {
-	border-right: 0.25em solid #ECECEC;
+	border-right: 0.25em solid var(--nav-bg);
 }
 
 nav:hover div.navigation-hyperlinks:hover a:hover {
-	border-right: 0.25em solid #ECECEC;
+	border-right: 0.25em solid var(--nav-bg);
 }
 
 nav:hover div.navigation-hyperlinks:hover > a:not(:hover) {
-	border-right: 0.25em solid #1C1C1C;
+	border-right: 0.25em solid var(--nav-text);
 }
 
-
 nav div.navigation-hyperlinks:hover {
-	background-color: #1C1C1C;
+	background-color: var(--nav-text);
 }
 
 nav div.navigation-hyperlinks:hover a {
-	color: #ECECEC;
+	color: var(--nav-bg);
+	border-right-color: var(--nav-bg);
 }
 
 nav div.navigation-hyperlinks a:hover {
-    background-color: #1C1C1C;
-    color: #ECECEC;
+    background-color: var(--nav-text);
+    color: var(--nav-bg);
+	border-right-color: var(--nav-text);
     cursor: pointer;
 	font-weight: 700;
 }
 
 nav:hover div.navigation-hyperlinks a:hover {
-    background-color: #ECECEC;
-    color: #1C1C1C;
+    background-color: var(--nav-bg);
+    color: var(--nav-text);
 }
 
 nav a.navigation-logo {
-	background-color: #ECECEC;
-	border-radius: 0 0.8vh 0.8vh 0;
-    color: #1C1C1C;
+	background-color: var(--nav-bg);
+	color: var(--nav-text);
+	margin-left: -1px;
 		
-	width: auto;
 	padding: 0 1vh;
 	transition: 0.2s ease-in-out;
 	
 	display: flex;
+	align-items: center;
 }
 
 nav a.navigation-logo:hover {
-    background-color: #1C1C1C;
+    background-color: var(--nav-text);
 }
 
 nav a.navigation-logo img {
@@ -169,8 +250,12 @@ section > .backdrop {
 	animation: animatedBackground 60s linear infinite;
 }
 
+html[data-theme="light"] .pattern {
+	background-image: url("assets/BackdropPattern_Alt.png");
+}
+
 .backdrop {
-	background-color: #1C1C1C;
+	background-color: var(--bg-surface);
 }
 
 div.profile {
@@ -210,7 +295,7 @@ div.profile-info h1 {
 	width: fit-content;
 	font-size: clamp(3rem, 8vw, 8.5rem);
     font-weight: 700;
-	color: #ECECECFF;
+	color: var(--text-main);
 	line-height: 1;
 }
 
@@ -227,7 +312,7 @@ div.profile-info h1.graffiti::after {
 	pointer-events: none;
 
 	font-family: 'Rock Salt';
-	color:#C9A227;
+	color: var(--accent-gold);
 	font-size: 0.75em;
 	opacity: 0;
 
@@ -235,8 +320,12 @@ div.profile-info h1.graffiti::after {
 	transition: opacity 0.2s ease-in-out;
 }
 
+html[data-theme="light"] div.profile-info h1.graffiti::after {
+	filter: drop-shadow(2px 2px 1px var(--text-main));
+}
+
 div.profile-info:hover h1.graffiti {
-	color: #ECECEC22;
+	color: color-mix(in oklch, var(--text-main) 20%, transparent);
 }
 
 div.profile-info:hover h1.graffiti::after {
@@ -248,7 +337,7 @@ div.profile-info p {
   	margin: 0.25em 0 0 0;
 	width: auto;
 	font-weight: 200;
-	color: #ECECEC;
+	color: var(--text-main);
 }
 
 /*Content*/
@@ -269,7 +358,7 @@ section.content > section {
 section#about-me {
 	flex: 1 50%;
 	padding-bottom: 1vw;
-	background-color: #ECECEC;
+	background-color: var(--about-bg);
 }
 
 section#about-me img.banner {
@@ -280,7 +369,7 @@ section#about-me h1 {
 	margin: 0 1vw;
 	font-size: 2em;
     font-weight: 700;
-	color: #1C1C1C;
+	color: var(--about-text);
 	justify-content: start !important;
 }
 
@@ -288,26 +377,23 @@ section#about-me p {
 	margin: 0 1vw;
 	font-size: 1em;
     font-weight: 300;
-	color: #1C1C1C;
-}
-
-section#about-me img.signature {
-	height: 5em;
-	margin-top: -3em;
-	margin-left: 5em;
-	rotate: -20deg;
+	color: var(--about-text);
 }
 
 section#about-me div.signature {
-	margin: -3em 0 0 3em;
+	margin: -2em 0 0 3em;
 	width: fit-content;
 	rotate: -10deg;
 }
 
 section#about-me div.signature h1 {
 	font-family: 'Rock Salt';
-	font-size: 3em;
-	color: #C9A227;
+	font-size: 2em;
+	color: var(--accent-gold);
+}
+
+html[data-theme="light"] section#about-me div.signature h1 {
+	filter: drop-shadow(1px 1px 0.5px var(--text-main));
 }
 
 section#about-me div.extra-evidence {
@@ -348,7 +434,7 @@ section.large-projects a {
 }
 
 section.large-projects a:hover {
-	z-index: 10;
+	z-index: 2;
 }
 
 section.large-projects a:first-of-type {
@@ -364,7 +450,6 @@ section.large-projects div.project {
 	width: 100%;
 	height: 45vh;
 	border-radius: 1.5vh;
-	background-color: #1C1C1C;
 }
 
 section.large-projects div.project::after {
@@ -376,7 +461,7 @@ section.large-projects div.project::after {
 	aspect-ratio: 1 / 1; 
 	border-radius: 1.5vh;
 
-	background-color: #C9A227;
+	background-color: var(--accent-gold);
 	
 	mix-blend-mode: color; 
 	opacity: 0;
@@ -404,21 +489,24 @@ section.large-projects div.project h1 {
 	left: 50%;
 	margin: 0;
 	
+	
 	width: 100%; 
 	text-align: center;
 	pointer-events: none;
-
+	
 	font-family: 'League Spartan', sans-serif;
-	color: #ECECECFF;
-	background-color: #262626AA;
-	font-size: clamp(1.5rem, 2.5vw, 2.75rem);
+	color: var(--text-main);
+	background-color: color-mix(in oklch, var(--bg-page) 66.6%, transparent);
+	font-size: clamp(2.5rem, 3vw, 3.75rem);
+	padding: 0.25em 0.1em; 
+	box-sizing: border-box;
 	font-weight: 700;
 	line-height: 1;
 
 	z-index: 2;
 
 	transform: translate(-50%, -50%);
-	transition: color 0.075s ease-in-out, background-color 0.075s ease-in-out, transform 0.075s ease-in-out;
+	transition: color 0.075s ease-in-out, transform 0.075s ease-in-out;
 }
 
 section.large-projects div.project h1::after {
@@ -433,7 +521,7 @@ section.large-projects div.project h1::after {
 	pointer-events: none;
 
 	font-family: 'Rock Salt';
-	color: #C9A227;
+	color: var(--accent-gold);
 	font-size: 0.8em;
 	font-weight: 700;
 	line-height: 1.2;
@@ -443,13 +531,20 @@ section.large-projects div.project h1::after {
 	transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
+html[data-theme="light"] section.large-projects div.project h1::after {
+	filter: drop-shadow(2px 2px 1px var(--text-main));
+}
+
 section.projects a:hover div.project img.thumbnail, section.large-projects a:hover div.project img.thumbnail {
 	filter: contrast(50%) brightness(50%);
 }
 
+html[data-theme="light"] section.projects a:hover div.project img.thumbnail, html[data-theme="light"] section.large-projects a:hover div.project img.thumbnail {
+	filter: contrast(25%) brightness(150%);
+}
+
 section.large-projects a:hover div.project h1 {
-	color: #ECECEC22;
-	background-color: #262626AA;
+	color: transparent;
 	transform: translate(-50%, -50%);
 }
 
@@ -469,12 +564,12 @@ section.projects p {
 	margin: 0;
 	padding: 0.25vw;
 	font-weight: 300;
-	color: #ECECEC;
+	color: var(--text-main);
 	overflow: hidden;
 }
 
 section.projects div.project div.project-text {
-	background-color: #4C4C4C;
+	background-color: var(--bg-card);
 	border-radius: 0 1.5vh 1.5vh 0;
 	width: 100%;
 	padding: 1vw;
@@ -486,13 +581,13 @@ section.projects div.project div.project-text {
 }
 
 section.projects a:hover div.project div.project-text {
-	background-color: #1C1C1C;
+	background-color: var(--bg-surface);
 }
 
 section.projects {
 	flex: 1 50%;
 	padding-bottom: 1vw;
-	background-color: #262626;
+	background-color: var(--bg-page);
 }
 
 section.projects a {
@@ -515,7 +610,7 @@ section.projects div.project::after {
 	height: 100%;
 	aspect-ratio: 1 / 1; 
 	
-	background-color: #C9A227;
+	background-color: var(--accent-gold);
 	border-radius: 1.5vh 0 0 1.5vh;
 	
 	mix-blend-mode: color; 
@@ -535,7 +630,7 @@ section.projects h1 {
 	padding: 0.25vw;
 	font-weight: 700;
 	font-size: clamp(1.25rem, 2vw, 2rem);
-	color: #ECECECFF;
+	color: var(--text-main);
 
 	justify-content: revert !important;
 	align-items: revert !important;
@@ -552,7 +647,7 @@ section.projects h1::after {
 	pointer-events: none;
 
 	font-family: 'Rock Salt', cursive;
-	color: #C9A227;
+	color: var(--accent-gold);
 	font-size: .8em;
 	font-weight: 700;
 	line-height: 1.2;
@@ -562,8 +657,12 @@ section.projects h1::after {
 	transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
+html[data-theme="light"] section.projects h1::after {
+	filter: drop-shadow(1px 1px 0.5px var(--text-main));
+}
+
 section.projects a:hover div.project h1 {
-	color: #ECECEC22;
+	color: color-mix(in oklch, var(--bg-card) 20%, transparent);
 }
 
 section.projects a:hover div.project h1::after {
@@ -574,13 +673,13 @@ section.projects a:hover div.project h1::after {
 section.projects div.more-projects, section.project-detail div.game-link {
 	display: inline-block;
 	border-radius: 1.5vh;
-	background-color: #4C4C4C;
+	background-color: var(--bg-card);
 
 	transition: background-color 0.075s ease-in-out;
 }
 
 section.projects a:hover div.more-projects, section.project-detail a:hover div.game-link {
-	background-color: #1C1C1C;
+	background-color: var(--bg-surface);
 }
 
 /*Project Pages*/
@@ -595,19 +694,19 @@ section.project-detail {
 section.project-detail p, section.project-detail ul {
 	margin: 0.5em 0;
 	font-weight: 300;
-	color: #ECECEC;
+	color: var(--text-main);
 }
 
 section.project-detail p a {
 	font-weight: 400;
-	color: #ECECEC;
+	color: var(--text-main);
 }
 
 section.project-detail h1 {
 	margin: 0.5em 0;
 	font-size: 2em;
 	font-weight: 700;
-	color: #ECECEC;
+	color: var(--text-main);
 }
 
 section.project-detail div.project-gallery {
