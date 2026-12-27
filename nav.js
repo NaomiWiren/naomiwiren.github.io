@@ -1,6 +1,6 @@
 const root = new URL('.', document.currentScript.src).href;
 
-const savedTheme = localStorage.getItem('theme') ? 'light' : 'dark';
+const savedTheme = localStorage.getItem('theme') == 'light' ? 'light' : 'dark';
 
 document.documentElement.setAttribute('data-theme', savedTheme);
 
