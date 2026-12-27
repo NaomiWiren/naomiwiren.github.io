@@ -1,8 +1,8 @@
-html {
-  scroll-behavior: smooth;
-}
-
-body {
+html, body {
+  	scroll-behavior: smooth;
+  	overflow-x: hidden;
+  	max-width: 100%;
+  
     margin: 0;
     width: 100%;
 	background-color: #262626;
@@ -46,7 +46,7 @@ nav {
     color: #1C1C1C;
 	border-radius: 0.8vh;
 	
-    font-size: 1.8vh;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem); 
     font-weight: 300;
 	
 	text-align: center;
@@ -205,18 +205,49 @@ div.profile-info div {
 }
 
 div.profile-info h1 {
-	margin: -40px 0;
-	width: auto;
-	font-size: 10em;
+	margin: 0;
+	position: relative;
+	width: fit-content;
+	font-size: clamp(3rem, 8vw, 8.5rem);
     font-weight: 700;
-	color: #ECECEC;
+	color: #ECECECFF;
+	line-height: 1;
+}
+
+div.profile-info h1.graffiti {
+	transition: color 0.075s ease-in-out;
+}
+
+div.profile-info h1.graffiti::after {
+	content: attr(data-overlay);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	white-space: nowrap;
+	pointer-events: none;
+
+	font-family: 'Rock Salt';
+	color:#C9A227;
+	font-size: 0.75em;
+	opacity: 0;
+
+	transform: translate(-50%, -50%) rotate(-2deg);
+	transition: opacity 0.2s ease-in-out;
+}
+
+div.profile-info:hover h1.graffiti {
+	color: #ECECEC22;
+}
+
+div.profile-info:hover h1.graffiti::after {
+	opacity: 1;
 }
 
 div.profile-info p {
-	margin: -40px 0;
+	font-size: clamp(1.25rem, 3.5vw, 3.5rem);
+  	margin: 0.25em 0 0 0;
 	width: auto;
-	font-size: 5em;
-    font-weight: 200;
+	font-weight: 200;
 	color: #ECECEC;
 }
 
@@ -227,7 +258,7 @@ section.content h1 {
 	align-items: center;
 
 	margin: 1vw 0 0 0;
-	font-size: 5em;
+	font-size: clamp(2.25rem, 4.5vw, 4.5rem);
 }
 
 section.content > section {
@@ -250,6 +281,7 @@ section#about-me h1 {
 	font-size: 2em;
     font-weight: 700;
 	color: #1C1C1C;
+	justify-content: start !important;
 }
 
 section#about-me p {
@@ -335,11 +367,35 @@ section.large-projects div.project {
 	background-color: #1C1C1C;
 }
 
+section.large-projects div.project::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	aspect-ratio: 1 / 1; 
+	border-radius: 1.5vh;
+
+	background-color: #C9A227;
+	
+	mix-blend-mode: color; 
+	opacity: 0;
+	pointer-events: none;
+	z-index: 1;
+	transition: opacity 0.075s ease-in-out;
+}
+
+section.large-projects a:hover div.project::after {
+	opacity: 0.85;
+}
+
 section.large-projects div.project img.thumbnail {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
 	border-radius: 1.5vh;
+	filter: none;
+	transition: filter 0.075s ease-in-out;
 }
 
 section.large-projects div.project h1 {
@@ -348,33 +404,65 @@ section.large-projects div.project h1 {
 	left: 50%;
 	margin: 0;
 	
-	width: 130%; 
+	width: 100%; 
+	text-align: center;
+	pointer-events: none;
+
+	font-family: 'League Spartan', sans-serif;
+	color: #ECECECFF;
+	background-color: #262626AA;
+	font-size: clamp(1.5rem, 2.5vw, 2.75rem);
+	font-weight: 700;
+	line-height: 1;
+
+	z-index: 2;
+
+	transform: translate(-50%, -50%);
+	transition: color 0.075s ease-in-out, background-color 0.075s ease-in-out, transform 0.075s ease-in-out;
+}
+
+section.large-projects div.project h1::after {
+	content: attr(data-overlay);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	margin: 0;
+	
+	width: 100%; 
 	text-align: center;
 	pointer-events: none;
 
 	font-family: 'Rock Salt';
 	color: #C9A227;
-	font-size: 2.8vw;
+	font-size: 0.8em;
 	font-weight: 700;
-	line-height: 1.5;
+	line-height: 1.2;
 
 	opacity: 0;
 	transform: translate(-50%, -50%) rotate(var(--angle, -12deg)) scale(0.9);
-	transition: opacity 0.075s ease-in-out, transform 0.075s ease-in-out;
+	transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
 }
 
-section.large-projects a:hover div.project img.thumbnail {
-	opacity: 0.35;
+section.projects a:hover div.project img.thumbnail, section.large-projects a:hover div.project img.thumbnail {
+	filter: contrast(50%) brightness(50%);
 }
 
 section.large-projects a:hover div.project h1 {
+	color: #ECECEC22;
+	background-color: #262626AA;
+	transform: translate(-50%, -50%);
+}
+
+section.large-projects a:hover div.project h1::after {
 	opacity: 1;
 	transform: translate(-50%, -50%) rotate(var(--angle, -12deg)) scale(1);
 }
 
-section.projects div.project img.thumbnail{
+section.projects a div.project img.thumbnail {
 	height: 100%;
 	border-radius: 1.5vh 0 0 1.5vh;
+	filter: none;
+	transition: filter 0.075s ease-in-out;
 }
 
 section.projects p {
@@ -413,23 +501,77 @@ section.projects a {
 }
 
 section.projects div.project {
+	position: relative;
 	display: flex;
 	margin: 1vw;
 	height: 15vh;
 }
 
+section.projects div.project::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100%;
+	aspect-ratio: 1 / 1; 
+	
+	background-color: #C9A227;
+	border-radius: 1.5vh 0 0 1.5vh;
+	
+	mix-blend-mode: color; 
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.075s ease-in-out;
+}
+
+section.projects a:hover div.project::after {
+	opacity: 0.85;
+}
+
 section.projects h1 {
+	position: relative;
+	width: fit-content;
 	margin: 0;
 	padding: 0.25vw;
 	font-weight: 700;
-	font-size: 2vw !important;
-	color: #ECECEC;
+	font-size: clamp(1.25rem, 2vw, 2rem);
+	color: #ECECECFF;
 
 	justify-content: revert !important;
 	align-items: revert !important;
+	
+	transition: color 0.075s ease-in-out;
 }
 
-section.projects div.more-projects {
+section.projects h1::after {
+	content: attr(data-overlay);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	white-space: nowrap;
+	pointer-events: none;
+
+	font-family: 'Rock Salt', cursive;
+	color: #C9A227;
+	font-size: .8em;
+	font-weight: 700;
+	line-height: 1.2;
+
+	opacity: 0;
+	transform: translate(-50%, -50%) rotate(var(--angle, -8deg)) scale(0.9);
+	transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+section.projects a:hover div.project h1 {
+	color: #ECECEC22;
+}
+
+section.projects a:hover div.project h1::after {
+	opacity: 1;
+	transform: translate(-50%, -50%) rotate(var(--angle, -8deg)) scale(1);
+}
+
+section.projects div.more-projects, section.project-detail div.game-link {
 	display: inline-block;
 	border-radius: 1.5vh;
 	background-color: #4C4C4C;
@@ -437,21 +579,8 @@ section.projects div.more-projects {
 	transition: background-color 0.075s ease-in-out;
 }
 
-section.projects a:hover div.more-projects {
+section.projects a:hover div.more-projects, section.project-detail a:hover div.game-link {
 	background-color: #1C1C1C;
-}
-
-section.projects div.more-projects h1 {
-	display: flex;
-	text-align: center;
-	padding: 1vw;
-	width: auto;
-}
-
-section.projects div.--center-more-projects {
-	display: flex;
-	justify-content: center;
-	align-items: center;
 }
 
 /*Project Pages*/
@@ -512,7 +641,7 @@ section.project-detail div.multiple-buttons div.--center-game-link {
 	padding: 0 0.5vw;
 }
 
-section.project-detail div.--center-game-link {
+section.project-detail div.--center-game-link, section.projects div.--center-more-projects {
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -522,14 +651,7 @@ section.project-detail div.--center-game-link a {
 	text-decoration: none;
 }
 
-section.project-detail div.game-link {
-	margin: 0.5em 0;
-	display: inline-block;
-	border-radius: 1.5vh;
-	background-color: #4C4C4C;
-}
-
-section.project-detail div.game-link h1 {
+section.projects div.more-projects h1, section.project-detail div.game-link h1 {
 	margin: 0;
 	font-size: 2em;
 	display: flex;
@@ -540,39 +662,38 @@ section.project-detail div.game-link h1 {
 
 .mobile-only { display: none; }
 
-@media (max-aspect-ratio: 10/9) {
-  .desktop-only { display: none; }
-  .mobile-only { display: inline; }
+@media (max-width: 768px) {
+  	.desktop-only { display: none; }
+  	.mobile-only { display: inline; }
 
-  /* Nav at the bottom, with room so it doesn't cover content */
-  nav { top: auto; bottom: 2vh; }
-  body { padding-bottom: 14vh; }
+  	nav { top: auto; bottom: 2vh; }
+  	body { padding-bottom: 14vh; }
 
-  /* Header: stack portrait and title */
-  section > .backdrop, .pattern { height: auto; min-height: 200px; }
-  div.profile {
-    flex-direction: column; align-items: center;
-    width: auto; height: auto; left: 0; top: 0;
-    padding: 5vh 5vw;
-  }
-  div.profile img { width: 60%; max-width: 250px; height: auto; left: 0; top: 0; }
-  div.profile-info { justify-content: center; width: auto; margin: 0; text-align: center; }
-  div.profile-info h1 { margin: 0; font-size: clamp(2.5rem, 12vw, 4rem); }
-  div.profile-info p { margin: 0; font-size: 1.4rem; }
+  	section > .backdrop, .pattern { height: auto; min-height: 200px; }
+  	div.profile {
+    	flex-direction: column; align-items: center;
+    	width: auto; height: auto; left: 0; top: 0;
+    	padding: 5vh 5vw;
+  	}
+  	div.profile img { width: 60%; max-width: 250px; height: auto; left: 0; top: 0; }
+  	div.profile-info { justify-content: center; width: 100%; box-sizing: border-box; margin: 0; text-align: center; }
+  	div.profile-info h1 { margin: 0; font-size: clamp(2.5rem, 12vw, 4rem); }
+  	div.profile-info p { margin: 0; font-size: 1.4rem; }
 
-  /* One column */
-  section.content > section { flex-direction: column; }
+	section.content > section { flex-direction: column; }
 
-  /* Cards grow to fit their text */
-  section.projects div.project { height: auto; margin: 3vw; }
-  section.projects div.project img.thumbnail { width: 30%; height: auto; object-fit: cover; }
-  section.projects div.project div.project-text { padding: 3vw; }
-  section.projects div.project h1 { font-size: 1.2rem; }
+	section.large-projects div.project { height: 90vw; aspect-ratio: 1 / 1; }
+	section.large-projects div.project h1 { font-size: clamp(2rem, 6.5vh, 3.2rem); padding: 0.25em 0.1em; box-sizing: border-box; }
 
-  /* Project pages */
-  section.project-detail { width: auto; margin: 2vh 5vw; }
-  section.project-detail div.project-gallery > * {
-    flex: 1 1 100% !important;
-    margin: 1vh 0;
-  }
+    section.projects div.project { height: auto; margin: 3vw; align-items: stretch; }
+  	section.projects div.project img.thumbnail { max-width: 30%; height: auto; object-fit: cover; aspect-ratio: 1 / 1; }
+  	section.projects div.project div.project-text { padding: 0 3%; max-width: 70%; }
+  	section.projects div.project h1 { font-size: 1.2rem; }
+	section.projects div.project p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; text-overflow: ellipsis; }
+
+	section.project-detail { width: auto; margin: 2vh 5vw; }
+  	section.project-detail div.project-gallery > * {
+    	flex: 1 1 100% !important;
+    	margin: 1vh 0;
+  	}
 }

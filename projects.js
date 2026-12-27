@@ -46,13 +46,15 @@
   script.insertAdjacentHTML('afterend', projects.slice(from, to).map(
     ([page, image, title, text]) => {
     
-    const angle = (Math.random() * 60 - 30).toFixed(1);
+    const angle = (Math.random() * 15 - 7.5).toFixed(1);
 
     return `
     <a href="projects/${page}">
       <div class="project">
-        <img src="assets/thumbnails/${image}" class="thumbnail" alt="">
-        ${briefinfo ? `<h1 style="--angle: ${angle}deg;">${title}</h1>` : `<div class="project-text"><h1>${title}</h1><p>${text}</p></div>`}
+        <img src="assets/thumbnails/${image}" class="thumbnail">
+        ${briefinfo 
+          ? `<h1 style="--angle: ${angle}deg;" data-overlay="${title}">${title}</h1>` 
+          : `<div class="project-text"><h1 style="--angle: ${angle}deg;" data-overlay="${title}">${title}</h1><p>${text}</p></div>`}
       </div>
     </a>`}).join(''));
 }
