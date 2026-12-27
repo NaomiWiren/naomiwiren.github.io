@@ -6,6 +6,9 @@ body {
     margin: 0;
     width: 100%;
 	background-color: #262626;
+
+	font-family: 'League Spartan', sans-serif;
+	color: #ECECEC;
 }
 
 /*Navigation*/
@@ -44,7 +47,6 @@ nav {
 	border-radius: 0.8vh;
 	
     font-size: 1.8vh;
-    font-family: 'League Spartan', sans-serif;
     font-weight: 300;
 	
 	text-align: center;
@@ -196,7 +198,6 @@ div.profile-info {
 	width: 100%;
 	height: auto;
 	margin-left: 1vw;
-	font-family: 'League Spartan', sans-serif;
 }
 
 div.profile-info div {
@@ -220,11 +221,18 @@ div.profile-info p {
 }
 
 /*Content*/
-section#content > section {
+section.content h1 {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	margin: 1vw 0 0 0;
+	font-size: 5em;
+}
+
+section.content > section {
 	height: auto;
 	display: flex;
-	
-	font-family: 'League Spartan', sans-serif;
 }
 
 section#about-me {
@@ -281,6 +289,100 @@ section#about-me div.extra-evidence a {
 	text-align: center;
 }
 
+section#main-projects {
+	width: 100%;
+	padding-bottom: 2vw;
+}
+
+section.large-projects {
+	display: flex;
+	flex-direction: row;
+	gap: 2vw;
+	width: 100%;
+	padding: 1vw 4vw;
+	box-sizing: border-box;
+	
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+}
+
+section.large-projects a {
+	flex: 0 0 auto;
+	scroll-snap-align: center;
+	text-decoration: none;
+}
+
+section.large-projects a:first-of-type {
+	margin-left: auto;
+}
+
+section.large-projects a:last-of-type {
+	margin-right: auto;
+}
+
+section.large-projects div.project {
+	position: relative;
+	width: 100%;
+	height: 45vh;
+	border-radius: 1.5vh;
+	overflow: hidden;
+}
+
+section.large-projects div.project img.thumbnail {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	border-radius: 1.5vh;
+}
+
+section.large-projects div.project h1 {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	padding: 1.5vw;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+
+	background-color: rgba(28, 28, 28, 0.8);
+	color: #ECECEC;
+	font-size: 2.8vw;
+	font-weight: 700;
+
+	opacity: 0;
+	transition: opacity 0.2s ease-in-out;
+}
+
+section.large-projects a:hover div.project h1 {
+	opacity: 1;
+}
+
+section.projects div.project img.thumbnail{
+	height: 100%;
+	border-radius: 1.5vh 0 0 1.5vh;
+}
+
+section.projects p {
+	margin: 0;
+	padding: 0.25vw;
+	font-weight: 300;
+	color: #ECECEC;
+	overflow: hidden;
+}
+
+section.projects div.project div.project-text {
+	background-color: #4C4C4C;
+	border-radius: 0 1.5vh 1.5vh 0;
+	width: 100%;
+	padding: 1vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
 section.projects {
 	flex: 1 50%;
 	padding-bottom: 1vw;
@@ -298,31 +400,15 @@ section.projects div.project {
 	height: 15vh;
 }
 
-section.projects div.project img.thumbnail{
-	height: 100%;
-	border-radius: 1.5vh 0 0 1.5vh;
-}
-
-section.projects div.project div.project-text {
-	background-color: #4C4C4C;
-	border-radius: 0 1.5vh 1.5vh 0;
-	width: 100%;
-	padding: 1vw;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-}
-
 section.projects h1 {
 	margin: 0;
+	padding: 0.25vw;
 	font-weight: 700;
+	font-size: 2vw !important;
 	color: #ECECEC;
-}
 
-section.projects p {
-	margin: 0;
-	font-weight: 300;
-	color: #ECECEC;
+	justify-content: revert !important;
+	align-items: revert !important;
 }
 
 section.projects div.more-projects {
@@ -351,8 +437,6 @@ section.project-detail {
 	flex-direction: column;
 	margin: 2vh 20vw;
 	width: 60vw;
-	
-	font-family: 'League Spartan', sans-serif;
 }
 
 section.project-detail p, section.project-detail ul {
@@ -453,7 +537,7 @@ section.project-detail div.game-link h1 {
   div.profile-info p { margin: 0; font-size: 1.4rem; }
 
   /* One column */
-  section#content > section { flex-direction: column; }
+  section.content > section { flex-direction: column; }
 
   /* Cards grow to fit their text */
   section.projects div.project { height: auto; margin: 3vw; }
