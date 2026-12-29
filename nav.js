@@ -9,9 +9,10 @@ document.currentScript.insertAdjacentHTML('afterend', `
   <nav>
     <div class="navigation-hyperlinks">
       <a href="${root}projects">Projects</a>
-      <a href="${root}#about-me">About Me</a>
+      <a class="desktop-only" href="${root}#about-me">About Me</a>
+      <a class="mobile-only" href="${root}about-me">About Me</a>
       <a href="${root}files/CV.pdf" target="_blank">CV</a>
-      <a id="theme-toggle">${savedTheme === 'light' ? 'Light Mode' : 'Dark Mode'}</a>
+      <a id="theme-toggle">${savedTheme === 'light' ? 'Dark Mode' : 'Light Mode'}</a>
     </div>
     <a href="${root}" class="navigation-logo">
       <img src="${root}assets/Logo.png" class="logo default" alt="Home">
@@ -45,7 +46,7 @@ toggleBtn.addEventListener('click', () => {
 	
 	document.documentElement.setAttribute('data-theme', next);
 	localStorage.setItem('theme', next);
-	toggleBtn.textContent = next === 'light' ? 'Light Mode' : 'Dark Mode';
+	toggleBtn.textContent = next === 'light' ? 'Dark Mode' : 'Light Mode';
 
   updateLogos(next);
 });

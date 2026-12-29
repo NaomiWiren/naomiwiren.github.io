@@ -164,6 +164,11 @@ nav div.navigation-hyperlinks a {
 	box-sizing: border-box;
 }
 
+nav div.navigation-hyperlinks a#theme-toggle {
+    background-color: var(--nav-text);
+    color: var(--nav-bg);
+}
+
 nav:hover div.navigation-hyperlinks a {
 	border-right: 0.25em solid var(--nav-bg);
 }
@@ -759,14 +764,16 @@ section.projects div.more-projects h1, section.project-detail div.game-link h1 {
 	width: auto;
 }
 
-.mobile-only { display: none; }
+.mobile-only { display: none !important; }
 
 @media (max-width: 768px) {
-  	.desktop-only { display: none; }
-  	.mobile-only { display: inline; }
+  	.desktop-only { display: none !important; }
+  	.mobile-only { display: inline !important; }
 
   	nav { top: auto; bottom: 2vh; }
   	body { padding-bottom: 14vh; }
+
+	nav div.navigation-hyperlinks a.mobile-only { display: flex !important; }
 
   	section > .backdrop, .pattern { height: auto; min-height: 200px; }
   	div.profile {
